@@ -1,0 +1,490 @@
+
+/* =========================================================
+   VARIABLES GLOBALES
+   ========================================================= */
+
+:root {
+    --azul: #141c2b;
+    --naranja: #f26a0f;
+    --gris: #eef0f3;
+}
+
+
+/* =========================================================
+   RESET Y CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Desplazamiento suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos generales del cuerpo */
+body {
+    font: 1.05rem/1.6 Barlow, system-ui, sans-serif;
+    color: var(--azul);
+    background: #fff;
+}
+
+
+/* =========================================================
+   TIPOGRAFÍA Y ELEMENTOS GENERALES
+   ========================================================= */
+
+h1,
+h2,
+.marca b {
+    font-family: "Barlow Condensed", Impact, sans-serif;
+    font-style: italic;
+    line-height: 1.02;
+    text-transform: uppercase;
+}
+
+/* Título principal */
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+}
+
+/* Títulos secundarios */
+h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    margin-bottom: .6rem;
+}
+
+/* Color de énfasis */
+i {
+    color: var(--naranja);
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+}
+
+/* Imágenes principales */
+.foto {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* Enlaces */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Accesibilidad: indicador de enfoque */
+:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   HEADER Y NAVEGACIÓN
+   ========================================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: #fff;
+    border-bottom: 3px solid var(--naranja);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: .3rem 4vw;
+}
+
+/* Identidad de marca */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.3rem;
+}
+
+/* Logo */
+.marca img {
+    width: 80px;
+    height: 80px;
+}
+
+/* Botón del menú móvil */
+.menu {
+    font: inherit;
+    background: none;
+    border: 1px solid;
+    padding: .5rem .8rem;
+}
+
+/* Navegación */
+nav {
+    width: 100%;
+    display: grid;
+}
+
+/* Ocultar navegación cuando JavaScript está activo */
+.js nav {
+    display: none;
+}
+
+/* Mostrar navegación al abrir el menú */
+nav.abierto {
+    display: grid;
+}
+
+/* Enlaces de navegación */
+nav a {
+    display: block;
+    padding: .6rem;
+    font-weight: 600;
+}
+
+/* Página activa */
+[aria-current] {
+    color: var(--naranja);
+}
+
+/* Submenú */
+.drop > div {
+    padding-left: 1rem;
+}
+
+
+/* =========================================================
+   HERO PRINCIPAL
+   ========================================================= */
+
+.hero {
+    background: var(--azul);
+    color: #fff;
+    display: grid;
+}
+
+/* Contenido del hero */
+.hero > div {
+    padding: 3rem 6vw;
+    align-self: center;
+}
+
+/* Texto del hero */
+.hero p {
+    max-width: 34rem;
+    margin: 1rem 0 1.5rem;
+}
+
+/* Imagen del hero */
+.hero .foto {
+    height: 100%;
+    max-height: 34rem;
+    clip-path: polygon(
+        0 8%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.btn {
+    display: inline-block;
+    background: var(--naranja);
+    color: var(--azul);
+    border: 2px solid var(--naranja);
+    padding: .7rem 1.4rem;
+    font: 600 1rem Barlow, sans-serif;
+    margin: .4rem .6rem 0 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+/* Efecto hover */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px #0003;
+}
+
+/* Botón claro */
+.claro {
+    background: #fff;
+    border-color: #fff;
+}
+
+/* Botón sin fondo */
+.linea {
+    background: none;
+    color: var(--azul);
+}
+
+
+/* =========================================================
+   CONTENEDORES Y SECCIONES
+   ========================================================= */
+
+.wrap {
+    max-width: 75rem;
+    margin: auto;
+    padding: 4rem 6vw;
+}
+
+/* Distribución de columnas */
+.split,
+.servicios {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+
+/* =========================================================
+   LISTAS
+   ========================================================= */
+
+.lista {
+    list-style: none;
+    margin: 1rem 0;
+}
+
+/* Elementos de lista */
+.lista li {
+    padding: .6rem 0;
+    border-bottom: 1px solid #d5d9e0;
+}
+
+
+/* =========================================================
+   TARJETAS DE SERVICIOS
+   ========================================================= */
+
+.servicios article {
+    background: var(--gris);
+    transition: .25s;
+}
+
+/* Efecto hover de las tarjetas */
+.servicios article:hover {
+    box-shadow: 0 12px 28px #141c2b25;
+}
+
+/* Contenido de las tarjetas */
+.servicios article > div {
+    padding: 1.4rem;
+}
+
+/* Iconos o indicadores */
+.servicios span {
+    font-size: 2rem;
+    color: var(--naranja);
+}
+
+
+/* =========================================================
+   LLAMADA A LA ACCIÓN
+   ========================================================= */
+
+.cta {
+    background: var(--naranja);
+    padding: 3rem 6vw;
+    text-align: center;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background: var(--azul);
+    color: #fff;
+    padding: 3rem 6vw;
+    display: grid;
+    gap: 2rem;
+}
+
+/* Enlaces y datos del footer */
+footer a,
+footer span {
+    display: block;
+}
+
+/* Marca dentro del footer */
+footer .marca {
+    background: #fff;
+    color: var(--azul);
+    padding: .4rem;
+    width: fit-content;
+}
+
+/* Mantener el color de énfasis */
+footer .marca i {
+    display: inline;
+}
+
+/* Copyright */
+small {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   FORMULARIO DE CONTACTO
+   ========================================================= */
+
+form {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Etiquetas */
+label {
+    display: grid;
+    font-weight: 600;
+}
+
+/* Campos del formulario */
+input,
+select,
+textarea {
+    font: inherit;
+    padding: .7rem;
+    border: 1px solid #9aa3b2;
+    width: 100%;
+}
+
+/* Campos inválidos después de intentar enviar */
+.was input:invalid,
+.was select:invalid,
+.was textarea:invalid {
+    border: 2px solid #b42318;
+}
+
+
+/* =========================================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================= */
+
+.flota {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    background: #146c43;
+    color: #fff;
+    padding: .8rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ANIMACIONES DE APARICIÓN
+   ========================================================= */
+
+/* Estado inicial */
+.js .r {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: .5s;
+}
+
+/* Estado visible */
+.js .r.ver {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   DISEÑO RESPONSIVE: PANTALLAS GRANDES
+   ========================================================= */
+
+@media (min-width: 900px) {
+
+    /* Ocultar botón del menú móvil */
+    .menu {
+        display: none;
+    }
+
+    /* Navegación de escritorio */
+    nav,
+    .js nav {
+        display: flex;
+        width: auto;
+        align-items: center;
+    }
+
+    /* Contenedor del menú desplegable */
+    .drop {
+        position: relative;
+    }
+
+    /* Submenú desplegable */
+    .drop > div {
+        display: none;
+        position: absolute;
+        background: #fff;
+        width: 19rem;
+        padding: .5rem;
+        box-shadow: 0 8px 20px #0002;
+    }
+
+    /* Mostrar submenú al pasar el cursor o enfocar */
+    .drop:hover > div,
+    .drop:focus-within > div {
+        display: block;
+    }
+
+    /* Distribución del hero y secciones */
+    .hero,
+    .split {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Altura mínima */
+    .alto {
+        min-height: 34rem;
+    }
+
+    /* Invertir orden de columnas */
+    .rev > div {
+        order: 2;
+    }
+
+    /* Distribución de tarjetas de servicios */
+    .servicios {
+        grid-template-columns: 1.3fr 1fr 1fr;
+        align-items: start;
+    }
+
+    /* Distribución del footer */
+    footer {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

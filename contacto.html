@@ -1,0 +1,326 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Contacto | SOLUCIONES ALEJO</title>
+
+    <meta
+        name="description"
+        content="Contacte a SOLUCIONES ALEJO por WhatsApp, teléfono o correo."
+    >
+
+    <!-- SEO -->
+    <link
+        rel="canonical"
+        href="https://www.tudominio.com/contacto.html"
+    >
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta
+        property="og:title"
+        content="Contacto | SOLUCIONES ALEJO"
+    >
+    <meta
+        property="og:description"
+        content="Contacte a SOLUCIONES ALEJO por WhatsApp, teléfono o correo."
+    >
+    <meta
+        property="og:url"
+        content="https://www.tudominio.com/contacto.html"
+    >
+    <meta
+        property="og:image"
+        content="https://www.tudominio.com/assets/img/logo.jpg"
+    >
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/icons/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript principal -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a class="marca" href="index.html">
+            <img
+                src="assets/img/logo.jpg"
+                alt="Logotipo de SOLUCIONES ALEJO"
+                width="80"
+                height="80"
+            >
+            <b>SOLUCIONES <i>ALEJO</i></b>
+        </a>
+
+        <button
+            class="menu"
+            aria-expanded="false"
+            aria-controls="nav"
+        >
+            ☰ Menú
+        </button>
+
+        <!-- Navegación principal -->
+        <nav id="nav">
+            <a href="index.html">Inicio</a>
+
+            <a href="nosotros.html">Nosotros</a>
+
+            <!-- Menú desplegable de servicios -->
+            <div class="drop">
+                <a href="servicios.html">Servicios</a>
+
+                <div>
+                    <a href="servicios.html#multiples">
+                        Servicios múltiples
+                    </a>
+
+                    <a href="trabajos-en-altura.html">
+                        Trabajos en altura
+                    </a>
+
+                    <a href="equipos-altura.html">
+                        Implementación de equipos para altura
+                    </a>
+                </div>
+            </div>
+
+            <a href="seguridad.html">Seguridad</a>
+
+            <a href="contacto.html" aria-current="page">
+                Contacto
+            </a>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero ">
+            <div>
+                <h1>Hablemos de su trabajo</h1>
+
+                <p>
+                    Contacte a SOLUCIONES ALEJO por WhatsApp,
+                    teléfono o correo.
+                </p>
+            </div>
+
+            <img
+                class="foto"
+                src="assets/img/hero/altura.jpg"
+                alt="Hablemos de su trabajo"
+                width="1200"
+                height="900"
+            >
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO Y FORMULARIO -->
+        <section class="wrap split">
+
+            <!-- Datos de contacto -->
+            <div>
+                <h2>Datos de contacto</h2>
+
+                <ul class="lista">
+                    <li>
+                        Teléfono:
+                        <span data-c="telefono"></span>
+                    </li>
+
+                    <li>
+                        Correo:
+                        <span data-c="correo"></span>
+                    </li>
+
+                    <li>
+                        Ubicación:
+                        <span data-c="ubicacion"></span>
+                    </li>
+                </ul>
+
+                <a class="btn wa" href="#">
+                    Escribir por WhatsApp
+                </a>
+            </div>
+
+            <!-- Formulario de contacto -->
+            <form id="form" novalidate>
+
+                <!-- Nombre completo -->
+                <label>
+                    Nombre completo
+
+                    <input
+                        name="Nombre"
+                        required
+                        minlength="3"
+                        autocomplete="name"
+                    >
+                </label>
+
+                <!-- Número telefónico -->
+                <label>
+                    Número telefónico
+
+                    <input
+                        name="Teléfono"
+                        type="tel"
+                        required
+                        pattern="[0-9+ ]{7,15}"
+                        autocomplete="tel"
+                    >
+                </label>
+
+                <!-- Correo electrónico -->
+                <label>
+                    Correo electrónico
+
+                    <input
+                        name="Correo"
+                        type="email"
+                        required
+                        autocomplete="email"
+                    >
+                </label>
+
+                <!-- Tipo de servicio -->
+                <label>
+                    Tipo de servicio
+
+                    <select name="Servicio" required>
+                        <option value="">
+                            Elija un servicio
+                        </option>
+
+                        <option>
+                            Servicios múltiples
+                        </option>
+
+                        <option>
+                            Trabajos en altura
+                        </option>
+
+                        <option>
+                            Implementación de equipos para altura
+                        </option>
+                    </select>
+                </label>
+
+                <!-- Mensaje -->
+                <label>
+                    Mensaje
+
+                    <textarea
+                        name="Mensaje"
+                        rows="4"
+                        required
+                        minlength="10"
+                    ></textarea>
+                </label>
+
+                <!-- Botón de envío -->
+                <button class="btn">
+                    Continuar en WhatsApp
+                </button>
+
+                <!-- Estado del formulario -->
+                <p id="estado" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <!-- Información de la empresa -->
+        <div>
+            <a class="marca" href="index.html">
+                <img
+                    src="assets/img/logo.jpg"
+                    alt="Logotipo de SOLUCIONES ALEJO"
+                    width="80"
+                    height="80"
+                >
+                <b>SOLUCIONES <i>ALEJO</i></b>
+            </a>
+
+            <p>
+                Servicios múltiples, trabajos en altura e implementación de equipos.
+            </p>
+        </div>
+
+        <!-- Navegación principal -->
+        <div>
+            <a href="index.html">Inicio</a>
+
+            <a href="nosotros.html">Nosotros</a>
+
+            <a href="seguridad.html">Seguridad</a>
+
+            <a href="contacto.html" aria-current="page">
+                Contacto
+            </a>
+        </div>
+
+        <!-- Enlaces de servicios -->
+        <div>
+            <a href="servicios.html#multiples">
+                Servicios múltiples
+            </a>
+
+            <a href="trabajos-en-altura.html">
+                Trabajos en altura
+            </a>
+
+            <a href="equipos-altura.html">
+                Implementación de equipos para altura
+            </a>
+        </div>
+
+        <!-- Datos de contacto -->
+        <div>
+            <span data-c="telefono"></span>
+            <span data-c="correo"></span>
+            <span data-c="ubicacion"></span>
+            <span data-c="redes"></span>
+        </div>
+
+        <!-- Copyright -->
+        <small>
+            © <span id="anio">2026</span> SOLUCIONES ALEJO.
+            Todos los derechos reservados.
+        </small>
+
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a class="wa flota" href="contacto.html">
+        WhatsApp
+    </a>
+
+</body>
+</html>
